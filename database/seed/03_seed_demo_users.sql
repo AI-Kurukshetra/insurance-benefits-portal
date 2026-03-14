@@ -1,0 +1,3 @@
+-- Demo user seed disabled: run manually in Supabase Dashboard or enable this file later.
+-- This seed previously attempted many operations against auth.users and can fail in tenant/pooler environments.
+-- To seed demo users, re-enable and ensure auth users exist or run from Supabase SQL editor.

@@ -1,0 +1,18 @@
+create index if not exists profiles_role_idx on profiles(role);
+create index if not exists employer_groups_admin_user_id_idx on employer_groups(admin_user_id);
+create index if not exists open_enrollment_windows_group_idx on open_enrollment_windows(employer_group_id);
+create index if not exists plans_type_idx on plans(type);
+create index if not exists plans_active_idx on plans(is_active);
+create index if not exists dependents_member_id_idx on dependents(member_id);
+create index if not exists beneficiaries_member_id_idx on beneficiaries(member_id);
+create index if not exists enrollments_member_id_idx on enrollments(member_id);
+create index if not exists enrollments_plan_id_idx on enrollments(plan_id);
+create index if not exists claims_member_id_idx on claims(member_id);
+create index if not exists claims_plan_id_idx on claims(plan_id);
+create index if not exists claim_receipts_claim_id_idx on claim_receipts(claim_id);
+create index if not exists documents_owner_id_idx on documents(owner_id);
+create index if not exists notifications_user_id_idx on notifications(user_id);
+create index if not exists providers_city_state_idx on providers_directory(city, state);
+create index if not exists wellness_perks_member_id_idx on wellness_perks(member_id);
+create index if not exists wellness_points_member_id_idx on wellness_points(member_id);
+create index if not exists billing_records_member_id_idx on billing_records(member_id);

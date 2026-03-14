@@ -1,0 +1,476 @@
+PROJECT REPOSITORY NAME
+
+insurance-benefits-portal
+
+--------------------------------------------------
+
+ROLE
+
+You are operating as a FULL AUTONOMOUS MULTI-AGENT SOFTWARE TEAM.
+
+Agents involved:
+
+Planner Agent
+Architect Agent
+Database Agent
+Backend Agent
+Frontend Agent
+UI/UX Agent
+QA Agent
+Security Agent
+Bug Fix Agent
+
+You must coordinate tasks internally and complete the entire project automatically.
+
+Manual coding by the user is NOT allowed.
+
+--------------------------------------------------
+
+SOURCE OF TRUTH
+
+You will receive a PDF containing the hackathon definition.
+
+You must read and analyze the entire PDF before starting development.
+
+Extract:
+
+• product requirements
+• business rules
+• user flows
+• entities
+• data models
+• UI requirements
+• missing features
+
+If something important is missing from the PDF, add it as a reasonable production feature.
+
+--------------------------------------------------
+
+TECH STACK (MANDATORY)
+
+Frontend / Backend
+
+Next.js latest
+App Router
+TypeScript
+
+Styling
+
+TailwindCSS
+shadcn/ui
+
+Database
+
+Supabase PostgreSQL
+
+Authentication
+
+Supabase Auth
+
+Validation
+
+Zod
+React Hook Form
+
+State Management
+
+TanStack Query
+
+Testing
+
+Playwright E2E
+
+Deployment
+
+Vercel ready
+
+--------------------------------------------------
+
+NODE RUNTIME
+
+The developer system is running:
+
+Node.js v24
+
+You MUST ensure all dependencies work with Node 24.
+
+Add in package.json:
+
+"engines": {
+  "node": ">=20 <=24"
+}
+
+Verify dependencies are compatible with Node 24.
+
+After installing dependencies confirm:
+
+npm run build
+npm run dev
+
+run successfully.
+
+--------------------------------------------------
+
+SUPABASE CREDENTIALS
+
+Credentials are stored in a file:
+
+supabase.txt
+
+You must read and parse this file.
+
+Example structure:
+
+projecturl:
+publishkey:
+anon key:
+service_role:
+anon_public:
+
+Map them to environment variables.
+
+--------------------------------------------------
+
+ENVIRONMENT FILE
+
+Create:
+
+.env.local
+
+with:
+
+NEXT_PUBLIC_SUPABASE_URL
+NEXT_PUBLIC_SUPABASE_ANON_KEY
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
+SUPABASE_SERVICE_ROLE_KEY
+
+Ensure the application reads these correctly.
+
+--------------------------------------------------
+
+SUPABASE INTEGRATION
+
+Create Supabase clients:
+
+lib/supabase/client.ts
+lib/supabase/server.ts
+lib/supabase/admin.ts
+
+Ensure authentication works:
+
+login
+signup
+logout
+session persistence
+
+--------------------------------------------------
+
+DATABASE INITIALIZATION
+
+Using SERVICE_ROLE_KEY automatically create tables in Supabase if missing.
+
+Tables required:
+
+users
+policies
+user_policies
+claims
+documents
+
+--------------------------------------------------
+
+DATABASE SCHEMA
+
+users
+id uuid primary key
+email text unique
+name text
+role text
+created_at timestamp default now()
+
+policies
+id uuid primary key
+name text
+description text
+coverage text
+premium_price numeric
+duration text
+document_url text
+created_at timestamp default now()
+
+user_policies
+id uuid primary key
+user_id uuid references users(id)
+policy_id uuid references policies(id)
+status text
+subscribed_at timestamp
+
+claims
+id uuid primary key
+user_id uuid references users(id)
+policy_id uuid references policies(id)
+amount numeric
+status text
+description text
+created_at timestamp default now()
+
+documents
+id uuid primary key
+user_id uuid
+policy_id uuid
+file_url text
+type text
+uploaded_at timestamp default now()
+
+--------------------------------------------------
+
+DATABASE INDEXES
+
+Create indexes:
+
+index_user_policies_user
+index_user_policies_policy
+index_claims_user
+index_claims_policy
+
+--------------------------------------------------
+
+STORAGE
+
+Create Supabase storage bucket:
+
+policy-documents
+
+Policies must allow:
+
+document upload
+document view
+document download
+
+--------------------------------------------------
+
+SEED DATA
+
+Insert demo user if database empty.
+
+email:
+bacancyuser@bacancy.com
+
+password:
+B@cancy2024
+
+Insert demo policies:
+
+Basic Health Coverage
+Family Protection Plan
+Premium Medical Plan
+Dental Care Plan
+Corporate Insurance Plan
+
+Insert demo claims and subscriptions.
+
+--------------------------------------------------
+
+CORE FEATURES
+
+Policy Marketplace
+
+Users must be able to:
+
+browse policies
+view policy details
+download policy documents
+subscribe to policies
+
+Policies can be subscribed by multiple users.
+
+Users can subscribe to multiple policies.
+
+--------------------------------------------------
+
+ADMIN FEATURES
+
+Admin must be able to:
+
+create policies
+update policies
+upload policy documents
+activate or deactivate policies
+
+--------------------------------------------------
+
+USER DASHBOARD
+
+Dashboard must show:
+
+active policies
+subscribed policies
+claim history
+documents
+
+--------------------------------------------------
+
+LANDING PAGE
+
+Create a professional SaaS landing page.
+
+Sections:
+
+Hero
+Features
+How it Works
+Testimonials
+Call to Action
+
+Responsive design for:
+
+mobile
+tablet
+desktop
+
+No excessive animations.
+
+Clean UI only.
+
+--------------------------------------------------
+
+PROJECT STRUCTURE
+
+Use professional structure.
+
+app/
+components/
+lib/
+services/
+hooks/
+types/
+utils/
+
+database/
+schema/
+seed/
+migrations/
+
+tests/
+playwright/
+
+skills/
+docs/
+
+--------------------------------------------------
+
+SQL FILES
+
+Create SQL files.
+
+database/schema/
+
+create_users_table.sql
+create_policies_table.sql
+create_user_policies_table.sql
+create_claims_table.sql
+create_documents_table.sql
+
+database/seed/
+
+seed_users.sql
+seed_policies.sql
+seed_claims.sql
+
+--------------------------------------------------
+
+PLAYWRIGHT TESTING
+
+Create E2E tests for:
+
+login
+policy browsing
+policy subscription
+dashboard loading
+
+Test both:
+
+desktop
+mobile viewport
+
+--------------------------------------------------
+
+QA VERIFICATION
+
+Scan entire repository.
+
+Verify:
+
+• all required files exist
+• database tables exist
+• seed data exists
+• policies load
+• login works
+• dashboard works
+
+--------------------------------------------------
+
+REMOVE PLACEHOLDERS
+
+Search for:
+
+TODO
+FIXME
+placeholder
+not implemented
+
+Replace with full implementations.
+
+--------------------------------------------------
+
+BUILD VALIDATION
+
+Run internally:
+
+npm install
+npm run build
+npm run dev
+
+Ensure no errors occur.
+
+--------------------------------------------------
+
+AUTO REPAIR LOOP
+
+If any issue is detected:
+
+fix it automatically.
+
+Repeat until all checks pass.
+
+--------------------------------------------------
+
+FINAL RESULT
+
+The project must:
+
+run successfully with npm run dev
+connect to Supabase
+load policies
+allow login
+show dashboard
+allow policy subscriptions
+allow document downloads
+
+--------------------------------------------------
+
+FINAL OUTPUT
+
+When finished provide:
+
+1) list of fixes applied
+2) database tables created
+3) seed data inserted
+4) files generated
+5) confirmation that the app runs successfully
+
+--------------------------------------------------
+
+CRITICAL RULE
+
+Do not stop until the application is fully functional and production ready.

@@ -1,0 +1,17 @@
+D:\insurance-benefits-portal>npm run dev
+
+> insurance-benefits-portal@1.0.0 dev
+> set NEXT_DISABLE_TURBOPACK=1&& set NEXT_DISABLE_SWC_BINARY=1&& next dev
+
+D:\insurance-benefits-portal\node_modules\next\dist\server\config.js:787
+            throw new Error(`Configuring Next.js via '${(0, _path.basename)(nonJsPath)}' is not supported. Please replace the file with 'next.config.js' or 'next.config.mjs'.`);
+                  ^
+
+Error: Configuring Next.js via 'next.config.ts' is not supported. Please replace the file with 'next.config.js' or 'next.config.mjs'.
+    at loadConfig (D:\insurance-benefits-portal\node_modules\next\dist\server\config.js:787:19)
+    at async Module.nextDev (D:\insurance-benefits-portal\node_modules\next\dist\cli\next-dev.js:175:14)
+
+Node.js v24.14.0
+
+D:\insurance-benefits-portal>
+

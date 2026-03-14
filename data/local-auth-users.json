@@ -1,0 +1,13 @@
+[
+  {
+    "id": "user_bacancy_demo",
+    "email": "bacancyuser@bacancy.com",
+    "full_name": "Bacancy User",
+    "role": "member",
+    "member_id": "BCLOCAL100001",
+    "source": "local",
+    "created_at": "2026-03-14T00:00:00.000Z",
+    "updated_at": "2026-03-14T00:00:00.000Z",
+    "password_hash": "1719f0e0d80b5f65684eb829585830c77e00b99fd3e730dd2d06be3f1fa85ebb"
+  }
+]

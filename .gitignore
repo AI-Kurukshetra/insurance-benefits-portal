@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Build output
+.next/
+*.tsbuildinfo
+
+# Environment & local secrets
+.env
+.env.local
+.env.*.local
+
+# Local credential/config files
+subabase.txt
+
+# Local docs/notes that should not be committed
+beam_benefits_blueprint_20260310_144216.pdf
+insurance-benefits-portal.txt
+increment-benefit.txt
