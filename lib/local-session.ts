@@ -2,6 +2,7 @@ import type { Profile } from "./types";
 
 export const LOCAL_AUTH_COOKIE = "beam_local_auth";
 export const LOCAL_ENROLLMENTS_COOKIE = "beam_local_enrollments";
+export const LOCAL_ACCOUNTS_COOKIE = "beam_local_accounts";
 
 export interface LocalAuthSession {
   id: string;
@@ -12,6 +13,10 @@ export interface LocalAuthSession {
   source: "local";
   created_at: string;
   updated_at: string;
+}
+
+export interface LocalAuthAccountRecord extends LocalAuthSession {
+  password_hash: string;
 }
 
 export function serializeCookieValue<T>(value: T): string {
@@ -42,6 +47,15 @@ export function sessionCookieOptions(maxAge = 60 * 60 * 24 * 30) {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
     maxAge,
+  };
+}
+
+export function sessionOnlyCookieOptions() {
+  return {
+    path: "/",
+    sameSite: "lax" as const,
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
   };
 }
 

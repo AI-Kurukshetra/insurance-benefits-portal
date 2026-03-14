@@ -1,45 +1,37 @@
-import { promises as fs } from "fs";
-import path from "path";
 import { createHash } from "crypto";
-import { createLocalId, createLocalMemberId, type LocalAuthSession } from "./local-session";
+import { cookies } from "next/headers";
+import {
+  LOCAL_ACCOUNTS_COOKIE,
+  createLocalId,
+  createLocalMemberId,
+  deserializeCookieValue,
+  serializeCookieValue,
+  sessionOnlyCookieOptions,
+  type LocalAuthAccountRecord,
+  type LocalAuthSession,
+} from "./local-session";
 
-interface LocalAuthUserRecord extends LocalAuthSession {
-  password_hash: string;
-}
-
-const dataDir = path.join(process.cwd(), "data");
-const storePath = path.join(dataDir, "local-auth-users.json");
+const MAX_SESSION_ACCOUNTS = 8;
 
 function hashPassword(password: string) {
   return createHash("sha256").update(password).digest("hex");
 }
 
-async function ensureStore() {
-  await fs.mkdir(dataDir, { recursive: true });
-  try {
-    await fs.access(storePath);
-  } catch {
-    await fs.writeFile(storePath, "[]", "utf8");
-  }
+function readUsers(): LocalAuthAccountRecord[] {
+  const store = cookies();
+  return deserializeCookieValue<LocalAuthAccountRecord[]>(store.get(LOCAL_ACCOUNTS_COOKIE)?.value) ?? [];
 }
 
-async function readUsers(): Promise<LocalAuthUserRecord[]> {
-  await ensureStore();
-  const raw = await fs.readFile(storePath, "utf8");
-  try {
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? (parsed as LocalAuthUserRecord[]) : [];
-  } catch {
-    return [];
-  }
+function writeUsers(users: LocalAuthAccountRecord[]) {
+  const store = cookies();
+  store.set({
+    name: LOCAL_ACCOUNTS_COOKIE,
+    value: serializeCookieValue(users.slice(-MAX_SESSION_ACCOUNTS)),
+    ...sessionOnlyCookieOptions(),
+  });
 }
 
-async function writeUsers(users: LocalAuthUserRecord[]) {
-  await ensureStore();
-  await fs.writeFile(storePath, JSON.stringify(users, null, 2), "utf8");
-}
-
-function toSession(record: LocalAuthUserRecord): LocalAuthSession {
+function toSession(record: LocalAuthAccountRecord): LocalAuthSession {
   return {
     id: record.id,
     email: record.email,
@@ -52,35 +44,49 @@ function toSession(record: LocalAuthUserRecord): LocalAuthSession {
   };
 }
 
-export async function createLocalUser(input: { email: string; full_name: string; password: string }): Promise<LocalAuthSession | null> {
+export async function storeLocalUser(input: { email: string; full_name: string; password: string }): Promise<LocalAuthSession> {
   const email = input.email.trim().toLowerCase();
-  const users = await readUsers();
-  if (users.some((user) => user.email === email)) return null;
-
+  const users = readUsers();
   const timestamp = new Date().toISOString();
-  const record: LocalAuthUserRecord = {
-    id: createLocalId("user"),
-    email,
-    full_name: input.full_name.trim(),
-    role: "member",
-    member_id: createLocalMemberId(),
-    source: "local",
-    created_at: timestamp,
-    updated_at: timestamp,
-    password_hash: hashPassword(input.password),
-  };
+  const existing = users.find((user) => user.email === email);
 
-  users.push(record);
-  await writeUsers(users);
+  const record: LocalAuthAccountRecord = existing
+    ? {
+        ...existing,
+        full_name: input.full_name.trim() || existing.full_name,
+        updated_at: timestamp,
+        password_hash: hashPassword(input.password),
+      }
+    : {
+        id: createLocalId("user"),
+        email,
+        full_name: input.full_name.trim(),
+        role: "member",
+        member_id: createLocalMemberId(),
+        source: "local",
+        created_at: timestamp,
+        updated_at: timestamp,
+        password_hash: hashPassword(input.password),
+      };
+
+  const nextUsers = existing ? users.map((user) => (user.email === email ? record : user)) : [...users, record];
+  writeUsers(nextUsers);
 
   return toSession(record);
 }
 
+export async function createLocalUser(input: { email: string; full_name: string; password: string }): Promise<LocalAuthSession | null> {
+  const email = input.email.trim().toLowerCase();
+  const users = readUsers();
+  if (users.some((user) => user.email === email)) return null;
+
+  return storeLocalUser(input);
+}
+
 export async function verifyLocalUser(email: string, password: string): Promise<LocalAuthSession | null> {
-  const users = await readUsers();
+  const users = readUsers();
   const record = users.find((user) => user.email === email.trim().toLowerCase());
   if (!record) return null;
   if (record.password_hash !== hashPassword(password)) return null;
-
   return toSession(record);
 }

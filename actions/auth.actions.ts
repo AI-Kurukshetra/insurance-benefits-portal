@@ -148,16 +148,12 @@ export async function signupAction(formData: FormData): Promise<{ error?: string
       return { error: friendlyMessage(error.message) };
     }
 
-    const { createLocalUser } = await import("../lib/local-auth-store");
-    const localUser = await createLocalUser({
+    const { storeLocalUser } = await import("../lib/local-auth-store");
+    await storeLocalUser({
       email: parse.data.email,
       full_name: parse.data.full_name,
       password: parse.data.password,
     });
-
-    if (!localUser) {
-      return { error: "Oops - this email is already registered." };
-    }
 
     clearLocalSessionCookies();
     revalidatePath("/");
@@ -170,6 +166,13 @@ export async function signupAction(formData: FormData): Promise<{ error?: string
   if (!user?.id || !user.email) {
     return { error: "Signup completed partially, but the account record was not returned by Supabase." };
   }
+
+  const { storeLocalUser } = await import("../lib/local-auth-store");
+  await storeLocalUser({
+    email: parse.data.email,
+    full_name: parse.data.full_name,
+    password: parse.data.password,
+  });
 
   await ensureProfileRow({
     id: user.id,
