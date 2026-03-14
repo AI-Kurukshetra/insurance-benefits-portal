@@ -39,6 +39,19 @@ async function writeUsers(users: LocalAuthUserRecord[]) {
   await fs.writeFile(storePath, JSON.stringify(users, null, 2), "utf8");
 }
 
+function toSession(record: LocalAuthUserRecord): LocalAuthSession {
+  return {
+    id: record.id,
+    email: record.email,
+    full_name: record.full_name,
+    role: record.role,
+    member_id: record.member_id,
+    source: record.source,
+    created_at: record.created_at,
+    updated_at: record.updated_at,
+  };
+}
+
 export async function createLocalUser(input: { email: string; full_name: string; password: string }): Promise<LocalAuthSession | null> {
   const email = input.email.trim().toLowerCase();
   const users = await readUsers();
@@ -60,8 +73,7 @@ export async function createLocalUser(input: { email: string; full_name: string;
   users.push(record);
   await writeUsers(users);
 
-  const { password_hash, ...session } = record;
-  return session;
+  return toSession(record);
 }
 
 export async function verifyLocalUser(email: string, password: string): Promise<LocalAuthSession | null> {
@@ -70,6 +82,5 @@ export async function verifyLocalUser(email: string, password: string): Promise<
   if (!record) return null;
   if (record.password_hash !== hashPassword(password)) return null;
 
-  const { password_hash, ...session } = record;
-  return session;
+  return toSession(record);
 }

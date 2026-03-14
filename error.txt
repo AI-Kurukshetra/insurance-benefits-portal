@@ -1,17 +1,36 @@
-D:\insurance-benefits-portal>npm run dev
-
-> insurance-benefits-portal@1.0.0 dev
-> set NEXT_DISABLE_TURBOPACK=1&& set NEXT_DISABLE_SWC_BINARY=1&& next dev
-
-D:\insurance-benefits-portal\node_modules\next\dist\server\config.js:787
-            throw new Error(`Configuring Next.js via '${(0, _path.basename)(nonJsPath)}' is not supported. Please replace the file with 'next.config.js' or 'next.config.mjs'.`);
-                  ^
-
-Error: Configuring Next.js via 'next.config.ts' is not supported. Please replace the file with 'next.config.js' or 'next.config.mjs'.
-    at loadConfig (D:\insurance-benefits-portal\node_modules\next\dist\server\config.js:787:19)
-    at async Module.nextDev (D:\insurance-benefits-portal\node_modules\next\dist\cli\next-dev.js:175:14)
-
-Node.js v24.14.0
-
-D:\insurance-benefits-portal>
-
+18:42:44.595 
+npm error node_modules/eslint-config-next
+18:42:44.595 
+npm error   dev eslint-config-next@"^16.1.6" from the root project
+18:42:44.595 
+npm error
+18:42:44.595 
+npm error Conflicting peer dependency: eslint@10.0.3
+18:42:44.596 
+npm error node_modules/eslint
+18:42:44.597 
+npm error   peer eslint@">=9.0.0" from eslint-config-next@16.1.6
+18:42:44.597 
+npm error   node_modules/eslint-config-next
+18:42:44.597 
+npm error     dev eslint-config-next@"^16.1.6" from the root project
+18:42:44.598 
+npm error
+18:42:44.598 
+npm error Fix the upstream dependency conflict, or retry
+18:42:44.598 
+npm error this command with --force or --legacy-peer-deps
+18:42:44.598 
+npm error to accept an incorrect (and potentially broken) dependency resolution.
+18:42:44.599 
+npm error
+18:42:44.600 
+npm error
+18:42:44.600 
+npm error For a full report see:
+18:42:44.600 
+npm error /vercel/.npm/_logs/2026-03-14T13_12_43_623Z-eresolve-report.txt
+18:42:44.601 
+npm error A complete log of this run can be found in: /vercel/.npm/_logs/2026-03-14T13_12_43_623Z-debug-0.log
+18:42:44.634 
+Error: Command "npm install" exited with 1

@@ -468,7 +468,7 @@ export default function PlansPage() {
             </div>
 
             <div>
-              <h4 className="text-sm font-medium text-slate-900">What's included</h4>
+              <h4 className="text-sm font-medium text-slate-900">What&apos;s included</h4>
               <ul className="mt-2 list-disc pl-5 text-sm text-slate-600">
                 {(selectedPlan.highlights || ["Preventive care", "In-network providers", "Telehealth support"]).map((item, idx) => (
                   <li key={idx}>{item}</li>

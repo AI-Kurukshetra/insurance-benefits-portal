@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
@@ -99,7 +99,7 @@ export default function ClaimWizard() {
       setConfetti(true);
       toast.success("Claim submitted successfully");
       router.push(`/claims/${response.data.id}`);
-    } catch (error) {
+    } catch {
       toast.error("Unable to submit claim. Please try again.");
     }
   };
@@ -116,7 +116,7 @@ export default function ClaimWizard() {
       </div>
 
       {enrollmentsLoading ? (
-        <p className="mt-6 text-sm text-slate-500">Loading your enrollments</p>
+        <p className="mt-6 text-sm text-slate-500">Loading your enrollments...</p>
       ) : enrollments.length === 0 ? (
         <div className="mt-6 rounded-2xl border border-slate-200 bg-slate-50 p-6 text-sm text-slate-600">
           You need an active enrollment to submit a claim.
@@ -239,7 +239,7 @@ export default function ClaimWizard() {
                 className="rounded-full bg-sky-600 px-4 py-2 text-sm text-white disabled:opacity-60"
                 data-testid="claim-submit"
               >
-                {isPending ? "Submitting" : "Submit claim"}
+                {isPending ? "Submitting..." : "Submit claim"}
               </button>
             )}
           </div>

@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
@@ -38,7 +38,7 @@ export default function DocumentsPage() {
       await uploadDocument({ name: name.trim(), category, file });
       setName("");
       toast.success("Document uploaded");
-    } catch (err) {
+    } catch {
       toast.error("Upload failed. Please try again.");
     }
   };
@@ -47,7 +47,7 @@ export default function DocumentsPage() {
     try {
       await deleteDocument(id);
       toast.success("Document deleted");
-    } catch (err) {
+    } catch {
       toast.error("Unable to delete document");
     }
   };
@@ -87,7 +87,7 @@ export default function DocumentsPage() {
           </div>
           <div className="md:col-span-3">
             <FileUpload onUpload={handleUpload} />
-            {isPending && <p className="mt-2 text-xs text-slate-500">Uploading…</p>}
+            {isPending && <p className="mt-2 text-xs text-slate-500">Uploading...</p>}
           </div>
         </div>
       </div>
@@ -154,4 +154,3 @@ export default function DocumentsPage() {
     </div>
   );
 }
-

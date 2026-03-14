@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
 import { toast } from "sonner";
@@ -22,7 +22,7 @@ export default function AdminPlanDetailPage({ params }: { params: { id: string }
     try {
       await updatePlan({ id: plan.id, payload: formState });
       toast.success("Plan updated");
-    } catch (err) {
+    } catch {
       toast.error("Unable to update plan");
     }
   };
@@ -90,11 +90,10 @@ export default function AdminPlanDetailPage({ params }: { params: { id: string }
             Featured
           </label>
           <button className="md:col-span-2 rounded-full bg-sky-500 px-4 py-2 text-sm text-white">
-            {isPending ? "Saving…" : "Save changes"}
+            {isPending ? "Saving..." : "Save changes"}
           </button>
         </form>
       </div>
     </div>
   );
 }
-

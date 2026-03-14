@@ -3,8 +3,9 @@
 import { usePlans } from "../../../../hooks/usePlans";
 import { PlanGridSkeleton } from "../../../../components/shared/Skeletons";
 import { formatCurrency } from "../../../../lib/utils";
+import type { Plan } from "../../../../lib/types";
 
-function byTier(tier: string, plans: any[]) {
+function byTier(tier: string, plans: Plan[]) {
   return plans.find((plan) => plan.tier === tier);
 }
 

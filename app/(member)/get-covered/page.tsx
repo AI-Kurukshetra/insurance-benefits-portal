@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
@@ -27,7 +27,7 @@ export default function GetCoveredPage() {
       await createEnrollment({ plan_id: selectedPlanId, coverage_type: coverageType });
       setConfetti(true);
       toast.success("Enrollment complete. You're covered!");
-    } catch (err) {
+    } catch {
       toast.error("Unable to enroll. Please try again.");
     }
   };
@@ -119,7 +119,7 @@ export default function GetCoveredPage() {
               disabled={isPending}
               className="rounded-full bg-sky-600 px-4 py-2 text-sm text-white disabled:opacity-60"
             >
-              {isPending ? "Enrolling…" : "Enroll now"}
+              {isPending ? "Enrolling..." : "Enroll now"}
             </button>
           )}
         </div>
@@ -127,5 +127,3 @@ export default function GetCoveredPage() {
     </div>
   );
 }
-
-
